@@ -34,7 +34,6 @@ public class SecdConsole {
                 String code;
                 LispValue result;
 
-                //при наличии префикса SECD выполняем машинные команды напрямую
                 if (input.regionMatches(true, 0, "SECD ", 0, 5)) {
                     code = input.substring(5).trim();
 

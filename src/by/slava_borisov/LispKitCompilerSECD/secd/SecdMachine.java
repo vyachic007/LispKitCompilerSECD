@@ -21,7 +21,6 @@ public class SecdMachine {
     //хранение количества параметров функций по адресам их тел в AST
     private final Map<Integer, Integer> functionAritiesByBody = new HashMap<>();
 
-    // Четыре регистра SECD-машины
     private Deque<LispValue> s;    // Стек вычислений
     private SecdEnvironment e;     // Окружение переменных
     private List<Integer> c;       // Список команд
@@ -389,7 +388,7 @@ public class SecdMachine {
         // Удаление сохранённого состояния из регистра D
         d.pop();
 
-        // Восстановление списка команд регистра C
+        // Вос-ие команд C
         c = frame.control();
     }
 

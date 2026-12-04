@@ -46,7 +46,6 @@ public class SecdCompiler {
 
     //определение типа выражения и выбор соответствующего правила трансляции
     private void compileExpression(int address, List<List<String>> environment, List<String> code) {
-
         if (address == Ast.NIL) {
             throw new IllegalArgumentException("Пустой список необходимо записывать через QUOTE");
         }
@@ -224,7 +223,6 @@ public class SecdCompiler {
 
     /// Трансляция вызова пользовательской функции
     private void compileCall(List<Integer> elements, List<List<String>> environment, List<String> code) {
-
         //все элементы после первого являются аргументами функции
         List<Integer> arguments = elements.subList(1, elements.size());
 
@@ -303,7 +301,6 @@ public class SecdCompiler {
 
     /// Формирование списка аргументов функции в стеке
     private void compileArguments(List<Integer> arguments, List<List<String>> environment, List<String> code) {
-
         //начинаем построение списка аргументов с пустого списка NIL
         code.add("LDC");
         code.add("NIL");
@@ -319,7 +316,6 @@ public class SecdCompiler {
 
     /// Формирование отдельного списка команд для тела функции или условной ветви
     private String compileBlock(int address, List<List<String>> environment, String lastCommand) {
-
         List<String> block = new ArrayList<>();
 
         compileExpression(address, environment, block);
@@ -332,7 +328,6 @@ public class SecdCompiler {
 
     /// Расширение списка имён новым уровнем окружения
     private List<List<String>> extendEnvironment(List<String> names, List<List<String>> environment) {
-
         List<List<String>> extended = new ArrayList<>();
 
         //новый уровень добавляется в начало и получает индекс 0
@@ -365,7 +360,6 @@ public class SecdCompiler {
 
     /// Проверка, является ли выражение определением функции LAMBDA
     private boolean isLambda(int address) {
-
         //определение функции должно быть непустым списком
         if (address == Ast.NIL || ast.isAtom(address)) {
             return false;
@@ -378,7 +372,6 @@ public class SecdCompiler {
     }
 
     private void requireSize(List<Integer> elements, int expected, String operator) {
-
         if (elements.size() < expected) {
             throw new IllegalArgumentException(operator + ": недостаточно аргументов");
         }
